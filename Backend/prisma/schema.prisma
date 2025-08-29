@@ -1,0 +1,105 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model user {
+  id         Int       @id @default(autoincrement())
+  name       String
+  email      String    @unique
+  password   String
+  phone      String?
+  location   String?
+  bio        String?
+  dob        DateTime?
+  occupation String?
+  imageUrl   String?
+  type       String    @default("user")
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@map("tbl_user")
+}
+
+model images {
+  id        Int      @id @default(autoincrement())
+  linkId    Int
+  imageUrl  String
+  type      String   @default("property")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tbl_images")
+}
+
+model property {
+  id          Int    @id @default(autoincrement())
+  userId      Int
+  title       String
+  type        String @default("apartment")
+  status      String @default("rent")
+  price       Float
+  location    String
+  bedrooms    Int
+  bathrooms   Int
+  area        Float
+  description String
+  agent       String
+  agentNumber String
+  featured    Boolean @default(false)
+  views       Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tbl_property")
+}
+
+model contact {
+  id               Int      @id @default(autoincrement())
+  name             String
+  email            String
+  phone            String
+  propertyInterest String
+  subject          String
+  message          String
+  status           String   @default("new")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("tbl_contact")
+}
+
+model whishlist {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  propertyId Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("tbl_wishlist")
+}
+
+model banner {
+  id        Int      @id @default(autoincrement())
+  title     String
+  subtitle  String
+  link      String
+  autoplay  Int      @default(1)
+  idx       Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tbl_banner")
+}

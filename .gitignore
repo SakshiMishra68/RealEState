@@ -1,0 +1,43 @@
+# ----------------------
+# Global
+# ----------------------
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS / Editor
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.zip
+
+# Environment variables
+.env
+.env.*
+
+
+# ----------------------
+# Frontend
+# ----------------------
+/Frontend/node_modules
+/Frontend/dist
+/Frontend/dist-ssr
+/Frontend/*.local
+
+
+# ----------------------
+# Backend
+# ----------------------
+/Backend/node_modules
+/Backend/generated/prisma
